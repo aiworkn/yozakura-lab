@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Yozakura Lab — a small Tokyo-based making lab working across XR, apps, AI content and robotics, under the creed: Seeing the world in 3D." />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <title>Yozakura Lab | XR & iPhone App Design and Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { min-height: 2rem; }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ef;
+        --bg-deep: #f3ecdf;
+        --surface: #fffdf8;
+        --ink: #23202b;
+        --ink-soft: #46425c;
+        --line: #ddd3c2;
+        --sakura: #c14b74;
+        --sakura-deep: #9c3358;
+        --sakura-soft: #f6dbe4;
+        --gold: #785a18;
+        --night: #141824;
+        --night-2: #1d2338;
+        --moon: #f5eeda;
+        --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+        --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12151f;
+          --bg-deep: #0d1017;
+          --surface: #1a1f2e;
+          --ink: #ece7da;
+          --ink-soft: #a9a294;
+          --line: #2e3549;
+          --sakura: #e58bab;
+          --sakura-deep: #f0a8c0;
+          --sakura-soft: #33222e;
+          --gold: #cdb26a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.85;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--sakura-deep); }
+      ::selection { background: var(--sakura-soft); }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      section[id] { scroll-margin-top: 76px; }
+
+      /* ---------- nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 10px 24px;
+      }
+      .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+      .brand .mark { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; letter-spacing: .04em; }
+      .brand .mark em { font-style: normal; color: var(--sakura); }
+      .brand .sub { font-size: .85rem; letter-spacing: .28em; color: var(--ink-soft); }
+      .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+      .nav-links a {
+        display: inline-flex; align-items: center;
+        padding: 6px 12px; font-size: .95rem; font-weight: 500;
+        color: var(--ink); text-decoration: none; border-radius: 999px;
+      }
+      .nav-links a:hover { background: var(--sakura-soft); color: var(--sakura-deep); }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        background: var(--night);
+        color: #f2ecdd;
+        overflow: hidden;
+      }
+      .hero-art { position: absolute; inset: 0; }
+      .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; opacity: .92; }
+      .hero-shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(16,20,34,.42) 0%, rgba(16,20,34,.40) 42%, rgba(16,20,34,.66) 100%);
+      }
+      .petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .petal {
+        position: absolute; top: -4%;
+        background: #f3b8cb;
+        border-radius: 90% 4% 90% 4%;
+        opacity: 0;
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        0% { transform: translate3d(0,-4vh,0) rotate(0deg); opacity: 0; }
+        8% { opacity: .85; }
+        50% { transform: translate3d(3.2vw,52vh,0) rotate(215deg); }
+        92% { opacity: .7; }
+        100% { transform: translate3d(-1.5vw,106vh,0) rotate(430deg); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .petal { animation: none; display: none; }
+        html { scroll-behavior: auto; }
+      }
+      .hero-inner {
+        position: relative; z-index: 2;
+        padding: 15vh 0 12vh;
+        max-width: 760px;
+      }
+      .hero .yomi { font-size: .9rem; letter-spacing: .42em; color: #f0c3d2; margin: 0 0 14px; font-weight: 500; }
+      .hero h1 {
+        font-family: var(--serif); font-weight: 700;
+        font-size: clamp(2.9rem, 9vw, 5.2rem);
+        line-height: 1.12; letter-spacing: .03em; margin: 0 0 10px;
+        text-shadow: 0 2px 30px rgba(10,12,22,.55);
+      }
+      .hero h1 .lab { color: #f0a8c0; }
+      .hero .en { font-family: var(--serif); font-size: clamp(1rem, 3vw, 1.3rem); letter-spacing: .34em; color: #d9d2bd; margin: 0 0 30px; }
+      .hero .creed {
+        font-family: var(--serif);
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+        font-weight: 600; line-height: 1.5; margin: 0 0 18px;
+        text-shadow: 0 2px 24px rgba(10,12,22,.6);
+      }
+      .hero .creed .accent { color: #f5b9cd; }
+      .hero .role { font-size: 1.05rem; color: #f2ecdd; font-weight: 600; margin: 0 0 12px; text-shadow: 0 1px 12px rgba(10,12,22,.65); }
+      .hero .lead { max-width: 34em; color: #e6dfcd; font-size: 1.05rem; margin: 0 0 34px; text-shadow: 0 1px 14px rgba(10,12,22,.6); }
+      .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 12px 26px; border-radius: 999px;
+        font-weight: 700; font-size: 1rem; text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn-sakura { background: #c14b74; color: #fff; }
+      .btn-sakura:hover { background: #a93d61; }
+      .btn-ghost { border-color: rgba(242,236,221,.55); color: #f2ecdd; background: rgba(20,24,40,.25); }
+      .btn-ghost:hover { border-color: #f2ecdd; }
+
+      /* ---------- sections ---------- */
+      section { padding: 84px 0; }
+      .sec-head { margin-bottom: 40px; }
+      .sec-head .no {
+        font-family: var(--serif); color: var(--sakura);
+        font-size: .95rem; letter-spacing: .3em; margin: 0 0 8px; font-weight: 600;
+      }
+      .sec-head h2 {
+        font-family: var(--serif); font-weight: 700;
+        font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.35; margin: 0;
+      }
+      .sec-head h2 .en {
+        display: block; font-size: .9rem; letter-spacing: .3em;
+        color: var(--ink-soft); font-weight: 500; margin-top: 8px;
+        font-family: var(--sans);
+      }
+      .sec-lead { max-width: 42em; color: var(--ink-soft); margin: 0; }
+
+      /* philosophy */
+      .philosophy { background: var(--bg-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .creed-big {
+        font-family: var(--serif); font-weight: 700;
+        font-size: clamp(2.5rem, 8.5vw, 4.3rem);
+        line-height: 1.3; letter-spacing: .02em; margin: 0 0 6px;
+      }
+      .creed-big .d3 { color: var(--sakura); }
+      .creed-en {
+        font-family: var(--serif); letter-spacing: .22em;
+        font-size: clamp(.95rem, 3vw, 1.2rem); color: var(--gold);
+        margin: 0 0 34px; font-weight: 600;
+      }
+      .creed-body { max-width: 44em; font-size: 1.08rem; }
+      .creed-body p { margin: 0 0 1.6em; }
+      .creed-body strong { color: var(--sakura-deep); font-weight: 700; }
+      .principles {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 20px; margin-top: 48px;
+      }
+      .principle {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 6px; padding: 26px 24px 22px;
+      }
+      .principle .num {
+        font-family: var(--serif); font-size: 1.5rem; color: var(--sakura);
+        font-weight: 700; line-height: 1; margin-bottom: 14px;
+      }
+      .principle h3 { font-family: var(--serif); font-size: 1.12rem; margin: 0 0 10px; font-weight: 700; }
+      .principle p { margin: 0; font-size: 1rem; color: var(--ink-soft); line-height: 1.8; }
+
+      /* fields */
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+      .field { padding: 26px 0; border-top: 1px solid var(--line); }
+      .field:last-child, .field:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+      .field .tag {
+        display: inline-block; font-size: .85rem; font-weight: 700; letter-spacing: .18em;
+        color: var(--sakura-deep); border: 1px solid var(--sakura);
+        padding: 2px 10px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .field h3 { font-family: var(--serif); font-size: 1.3rem; margin: 0 0 8px; font-weight: 700; }
+      .field p { margin: 0 0 10px; color: var(--ink-soft); font-size: 1rem; }
+      .field .stack { font-size: .9rem; color: var(--ink-soft); letter-spacing: .04em; margin: 0; }
+      .field .stack b { color: var(--ink); font-weight: 700; }
+
+      /* works */
+      .works-sec { background: var(--night); color: #ece7da; }
+      @media (prefers-color-scheme: light) {
+        .works-sec { background: var(--night); }
+      }
+      .works-sec .sec-head .no { color: #e58bab; }
+      .works-sec .sec-head h2 .en { color: #9aa0b4; }
+      .works-sec .sec-lead { color: #b9bdc9; }
+      .works { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+      .work {
+        background: var(--night-2); border: 1px solid #2e3549;
+        border-radius: 8px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .work figure { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; }
+      .work figure img { width: 100%; height: 100%; object-fit: cover; }
+      .work .body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .work .meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .work .cat { font-size: .85rem; font-weight: 700; letter-spacing: .16em; color: #f0a8c0; }
+      .status {
+        font-size: .84rem; font-weight: 700; letter-spacing: .08em;
+        padding: 2px 9px; border-radius: 999px; border: 1px solid;
+      }
+      .status.on { color: #9fd8ae; border-color: #4c7a58; background: rgba(76,122,88,.16); }
+      .status.dev { color: #ecd28a; border-color: #8a7434; background: rgba(138,116,52,.16); }
+      .status.rd { color: #a9c6ec; border-color: #4d648c; background: rgba(77,100,140,.18); }
+      .work h3 { font-family: var(--serif); font-size: 1.35rem; margin: 0; font-weight: 700; color: #f5f1e6; }
+      .work h3 .sub { display: block; font-size: .88rem; font-family: var(--sans); font-weight: 500; letter-spacing: .14em; color: #9aa0b4; margin-top: 4px; }
+      .work p { margin: 0; font-size: 1rem; color: #c3c7d2; line-height: 1.85; }
+      .work .spec { font-size: .9rem; color: #8f96a9; margin-top: auto; padding-top: 6px; }
+      .work .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+      .work .links a {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: .95rem; font-weight: 700; color: #f0a8c0;
+        text-decoration: none; border: 1px solid #6e4356;
+        padding: 8px 16px; border-radius: 999px;
+      }
+      .work .links a:hover { background: rgba(229,139,171,.14); border-color: #e58bab; }
+
+      /* about / contact */
+      .profile-table { width: 100%; border-collapse: collapse; max-width: 720px; }
+      .profile-table th, .profile-table td {
+        text-align: left; padding: 14px 16px 14px 0; vertical-align: top;
+        border-bottom: 1px solid var(--line); font-size: 1.02rem;
+      }
+      .profile-table th { font-weight: 700; white-space: nowrap; width: 9.5em; color: var(--ink); }
+      .profile-table td { color: var(--ink-soft); }
+      .contact-box {
+        margin-top: 44px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 30px 28px;
+        display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      }
+      .contact-box h3 { font-family: var(--serif); margin: 0 0 6px; font-size: 1.2rem; }
+      .contact-box p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .contact-box .mail {
+        font-family: var(--serif); font-size: clamp(1.05rem, 4vw, 1.4rem); font-weight: 700;
+        color: var(--sakura-deep); text-decoration: none; letter-spacing: .02em;
+        display: inline-flex; align-items: center; padding: 8px 0;
+      }
+      .contact-box .mail:hover { text-decoration: underline; }
+
+      footer {
+        border-top: 1px solid var(--line); padding: 34px 0 44px;
+        color: var(--ink-soft); font-size: .9rem;
+      }
+      .foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
+      .foot-inner .fbrand { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: 1rem; }
+      .foot-inner .fbrand em { font-style: normal; color: var(--sakura); }
+      .foot-inner a { color: var(--ink-soft); text-decoration: none; font-weight: 700; }
+      .foot-inner a:hover { color: var(--sakura); text-decoration: underline; }
+
+      @media (max-width: 760px) {
+        section { padding: 60px 0; }
+        .principles { grid-template-columns: 1fr; }
+        .fields { grid-template-columns: 1fr; }
+        .field:nth-last-child(2) { border-bottom: none; }
+        .works { grid-template-columns: 1fr; }
+        .hero-inner { padding: 11vh 0 9vh; }
+        .hero-shade {
+          background: linear-gradient(180deg, rgba(16,20,34,.55) 0%, rgba(16,20,34,.38) 42%, rgba(16,20,34,.72) 100%);
+        }
+        .hero .lead { text-shadow: 0 1px 6px rgba(10,12,22,.9), 0 2px 22px rgba(10,12,22,.75); }
+        .nav-inner { flex-wrap: wrap; row-gap: 2px; }
+        .brand .mark { font-size: 1.05rem; white-space: nowrap; }
+        .brand .sub { display: none; }
+        .nav-links { flex-wrap: nowrap; }
+        .nav-links a { padding: 6px 8px; font-size: .88rem; white-space: nowrap; }
+        .profile-table th { width: 7.5em; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">
+          <span class="mark">Yozakura <em>Lab</em></span>
+          <span class="sub">TOKYO</span>
+        </a>
+        <nav class="nav-links" aria-label="Page menu">
+          <a href="#philosophy">Philosophy</a>
+          <a href="#fields">What We Do</a>
+          <a href="#works">Works</a>
+          <a href="#service">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="/">日本語</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <img src="../assets/hero.webp" fetchpriority="high" alt="" />
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="petals" id="petals" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-inner">
+            <p class="yomi">YOZAKURA LAB</p>
+            <h1>Yozakura <span class="lab">Lab</span></h1>
+            <p class="en" aria-hidden="true">YOZAKURA LAB — TOKYO</p>
+            <p class="creed">Our creed: <span class="accent">“Seeing the world in 3D.”</span></p>
+            <p class="role">We develop XR and spatial experiences, and design and build iPhone apps.</p>
+            <p class="lead">Video, words, characters and robots have long been trapped inside flat screens. Give them their depth back, and the world looks different. Yozakura Lab is a small laboratory that works across XR, apps, AI and robotics, reimagining things in three dimensions.</p>
+            <div class="hero-cta">
+              <a class="btn btn-sakura" href="#contact">Discuss a project</a>
+              <a class="btn btn-ghost" href="#works">See our work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Philosophy -->
+      <section class="philosophy" id="philosophy">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">01 — PHILOSOPHY</p>
+            <h2>Philosophy<span class="en" aria-hidden="true">理念</span></h2>
+          </div>
+          <p class="creed-big">Seeing the World in <span class="d3">3D</span></p>
+          <p class="creed-en">3Dでものを見る</p>
+          <div class="creed-body">
+            <p>For a long time, we have seen the world through flat screens. Photos, films and texts all line up on the same plane inside the small rectangle of a smartphone. But the real world has depth. Things have a front and a back, distance and weight — and the view changes with where you stand.</p>
+            <p>The creed of Yozakura Lab is <strong>“seeing the world in 3D.”</strong> Floating video in space and gazing at it. Receiving words as voices, in three dimensions. Giving characters depth and standing them in real space as robots. The fields differ, but the work is one thing — <strong>restoring depth to experiences that were pressed flat</strong>.</p>
+            <p>To see in 3D is also to refuse to judge from a single angle. Move your viewpoint, peek at the back side, measure the distance again. We carry that stance through everything we make and how we work.</p>
+          </div>
+          <div class="principles">
+            <div class="principle">
+              <div class="num">一</div>
+              <h3>Restoring depth</h3>
+              <p>Taking experiences out of the screen and into space. Video, sound, characters, machines — we treat everything as a three-dimensional thing and rebuild it so people feel it is really there.</p>
+            </div>
+            <div class="principle">
+              <div class="num">二</div>
+              <h3>Build your own tools first</h3>
+              <p>Before reaching for an off-the-shelf product, we start from our own frustrations. Tools born from your own friction are the strongest — and in time, they help someone else too.</p>
+            </div>
+            <div class="principle">
+              <div class="num">三</div>
+              <h3>Build small, ship fast</h3>
+              <p>Rather than grand plans, we ship small finished things and learn from the response. Build, release, fix, release again. The speed of that loop is a small lab’s weapon.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fields -->
+      <section id="fields">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">02 — WHAT WE DO</p>
+            <h2>What We Do<span class="en" aria-hidden="true">事業内容</span></h2>
+            <p class="sec-lead">We move across four fields, all centred on “seeing the world in 3D” — handling everything consistently from planning and implementation to operation after release.</p>
+          </div>
+          <div class="fields">
+            <article class="field">
+              <span class="tag">XR / SPATIAL</span>
+              <h3>XR &amp; Spatial Experiences</h3>
+              <p>Spatial video playback for smart glasses, headsets and spatial displays, and the development of exhibition and spatial experiences using 3D and XR — including apps for Quest Pro and display on light-field devices such as the Leia Pad. Our work turns video from a “flat window” into a presence within space.</p>
+              <p class="stack"><b>Tech</b>　Unity / Swift · Metal / AVFoundation</p>
+              <p class="stack"><b>Methods</b>　3D Gaussian Splatting / smartphone 3D scanning / spatial &amp; light-field displays</p>
+              <p class="stack"><b>Pricing</b>　Exhibition app development from ¥300,000 (quoted by scope and content)</p>
+            </article>
+            <article class="field">
+              <span class="tag">APPS</span>
+              <h3>App Development</h3>
+              <p>Planning, development and release of native iPhone apps. Like Local Translator-chan, which keeps recording, transcription and translation entirely on the device, we value designs that deliver both privacy and speed.</p>
+              <p class="stack"><b>Tech</b>　Swift / native iOS development</p>
+            </article>
+            <article class="field">
+              <span class="tag">AI CONTENT</span>
+              <h3>AI Content Production</h3>
+              <p>Building production systems that combine AI with human craft. For the LINE sticker brand Potetto Kobako, we run planning, production, submission and promotion together with AI.</p>
+              <p class="stack"><b>Track record</b>　LINE stickers in production and on sale (see Works)</p>
+            </article>
+            <article class="field">
+              <span class="tag">ROBOTICS</span>
+              <h3>Robotics</h3>
+              <p>Designing bipedal robots and experimenting with imitation learning on a learning robot arm — R&amp;D that gives characters and intelligences from the screen a body that moves in real space.</p>
+              <p class="stack"><b>Tech</b>　CAD design (CadQuery) / LeRobot / imitation learning</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Works -->
+      <section class="works-sec" id="works">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">03 — WORKS</p>
+            <h2>Selected Works<span class="en" aria-hidden="true">制作実績</span></h2>
+            <p class="sec-lead">Products and projects, released and in development. Their forms differ, but they are connected by one idea: giving things depth.</p>
+          </div>
+          <div class="works">
+            <article class="work">
+              <figure><img src="../assets/spatial-ui.jpg" loading="lazy" decoding="async" alt="The actual UI of Spatial Player for XREAL" loading="lazy" /></figure>
+              <div class="body">
+                <div class="meta"><span class="cat">XR — iOS APP</span><span class="status on">On Sale</span></div>
+                <h3>Spatial Player for XREAL<span class="sub">SPATIAL VIDEO PLAYER</span></h3>
+                <p>An iPhone app for enjoying spatial video on XREAL AR glasses. It frees video from the flat screen and plays it on a large screen floating in the space in front of you — the first product that embodies our creed, “seeing the world in 3D,” as it is.</p>
+                <p class="spec">iOS / native Swift · Metal · AVFoundation　·　On sale on the App Store for ¥500</p>
+                <div class="links">
+                  <a href="https://apps.apple.com/jp/app/spatial-player-for-xreal/id6831853946" target="_blank" rel="noopener">View on the App Store →</a>
+                  <a href="#contact">Discuss a similar XR project →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work">
+              <figure><img src="../assets/work-translate.webp" loading="lazy" decoding="async" alt="Watercolour illustration of a smartphone on a desk at night, with two speech bubbles facing each other" loading="lazy" /></figure>
+              <div class="body">
+                <div class="meta"><span class="cat">APP — VOICE &amp; AI</span><span class="status dev">In Development</span></div>
+                <h3>Local Translator-chan<span class="sub">ON-DEVICE VOICE TRANSLATION NOTES</span></h3>
+                <p>A voice translation notes app that completes recording, transcription and translation entirely inside the iPhone. Because your voice never goes to the cloud, private conversations can be recorded with peace of mind — a tool for keeping words not as flat text, but as three-dimensional voices.</p>
+                <p class="spec">iOS / Swift　·　In preparation for release after TestFlight validation (as of November 2026)</p>
+              </div>
+            </article>
+
+            <article class="work">
+              <figure><img src="../assets/work-potetto.webp" loading="lazy" decoding="async" alt="Illustration of die-cut stickers of a girl drawn in a coloured-pencil style, arranged on paper" loading="lazy" /></figure>
+              <div class="body">
+                <div class="meta"><span class="cat">AI CONTENT — LINE STAMPS</span><span class="status on">On Sale</span></div>
+                <h3>Potetto Kobako<span class="sub">POTETTO KOBAKO — LINE STICKERS</span></h3>
+                <p>A LINE sticker brand built around “cute, coloured-pencil-style drawings of girls.” With a production system that runs planning, creation, submission and social promotion together with AI, it brings a small depth and warmth to everyday words.</p>
+                <p class="spec">204 LINE sticker sets on sale (as of November 2026)　·　New sets in production and submission daily</p>
+                <div class="links">
+                  <a href="https://store.line.me/stickershop/author/6742262/ja" target="_blank" rel="noopener">View the LINE stickers →</a>
+                  <a href="https://aiworkn.github.io/potetto-works/" target="_blank" rel="noopener">Potetto Works →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work">
+              <figure><img src="../assets/work-md01.webp" loading="lazy" decoding="async" alt="Watercolour illustration of a small bipedal robot standing on blueprints on a work desk at night" loading="lazy" /></figure>
+              <div class="body">
+                <div class="meta"><span class="cat">ROBOTICS — R&amp;D</span><span class="status rd">Design Phase</span></div>
+                <h3>MD-01<span class="sub">ORIGINAL BIPED ROBOT</span></h3>
+                <p>A project to design a small bipedal robot from scratch — about 25 cm tall with 15 degrees of freedom. A 14-page design document and a 3D-printable parametric CAD model (13 parts plus assembly data) are complete: an attempt to give characters and intelligence a body that stands in real space.</p>
+                <p class="spec">Design document &amp; CAD v1 complete　·　Hardware build and validation to come</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service -->
+      <section id="service">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">04 — SERVICE</p>
+            <h2>Spatial Video Shooting<span class="en" aria-hidden="true">空間動画の出張撮影</span></h2>
+            <p class="sec-lead">On-location shooting that captures your family as they naturally are, in iPhone spatial video. Not a stiff commemorative shoot — laughing, running, an ordinary day off, just as it is. You can watch the footage right there in 3D on XREAL glasses. Why not keep your child’s “now” not as flat video, but as if you were standing there?</p>
+          </div>
+          <table class="profile-table">
+            <tbody>
+              <tr><th>Shoot</th><td>We travel to birthday parties, weddings and family events and shoot for about 60–90 minutes. Weekends are the standard schedule. Travel within Tokyo is included; for distant locations, actual transport costs plus a travel fee apply. *For weddings, please check in advance whether the venue allows outside filming.</td></tr>
+              <tr><th>Deliverable</th><td>The spatial video data only. No special editing — the natural footage, exactly as shot. You can check it on the glasses on the day.</td></tr>
+              <tr><th>Watching at home</th><td>To watch it back, please prepare XREAL glasses and the playback app “Spatial Player for XREAL” (¥500). We will explain compatible models and how to buy them at the shoot.</td></tr>
+              <tr><th>Price</th><td>Standard plan ¥39,800 (tax incl.) / Monitor price ¥19,800 (first 3 bookings; requires permission to post on social media and a short testimonial)</td></tr>
+              <tr><th>Booking</th><td>Email hello@yozakuralab.com with your preferred date and location.</td></tr>
+            </tbody>
+          </table>
+
+          <p class="sec-lead" style="margin:40px 0 4px"><strong>Other Services</strong></p>
+          <table class="profile-table">
+            <tbody>
+              <tr><th>Japanese scenery filming</th><td>Filming of Japanese landscapes and scenery, mainly in Tokyo. From ¥100,000 / for travel to distant areas such as Kansai, from ¥300,000 (including estimated travel costs such as flights). Delivery in about 3 weeks from the order.</td></tr>
+              <tr><th>Message video production</th><td>Production of videos carrying a message for someone important to you, mainly in Tokyo. From ¥100,000 / for travel to distant areas such as Kansai, from ¥300,000 (including estimated travel costs such as flights). Delivery in about 3 weeks from the order.</td></tr>
+              <tr><th>Exhibition app development</th><td>Planning and development of apps for exhibitions and spatial experiences. From ¥300,000 (quoted by scope and content).</td></tr>
+              <tr><th>Booking</th><td>For any of these, email hello@yozakuralab.com with the details and your preferred timing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- About / Contact -->
+      <section id="about">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="no">05 — ABOUT</p>
+            <h2>About<span class="en" aria-hidden="true">運営者について</span></h2>
+          </div>
+          <table class="profile-table">
+            <tbody>
+              <tr><th>Trade name</th><td>Yozakura Lab</td></tr>
+              <tr><th>Creed</th><td>Seeing the world in 3D — 3Dでものを見る</td></tr>
+              <tr><th>Business</th><td>XR &amp; spatial experience development / iOS app development / AI content production / robotics R&amp;D</td></tr>
+              <tr><th>Based in</th><td>Tokyo, Japan</td></tr>
+              <tr><th>Run by</th><td>A one-person lab. The operator personally handles everything from enquiries to design and development.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="contact-box" id="contact">
+            <div>
+              <h3>Contact</h3>
+              <p>For project enquiries, please tell us the purpose, target devices and desired timing, as far as you know them. Product enquiries are also accepted at the same address.</p>
+            </div>
+            <a class="mail" href="mailto:hello@yozakuralab.com?subject=Enquiry%20(from%20the%20website)">hello@yozakuralab.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <span class="fbrand">Yozakura <em>Lab</em></span>
+        <span>3Dでものを見る — Seeing the world in 3D</span>
+        <span><a href="https://x.com/yozakura_lab" target="_blank" rel="noopener">X: @yozakura_lab</a></span>
+        <span><a href="/webmcp.json">WebMCP enabled</a> <span id="webmcp-status"></span></span>
+        <span>© 2026 Yozakura Lab</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var box = document.getElementById('petals');
+        if (!box) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var N = 16;
+        for (var i = 0; i < N; i++) {
+          var p = document.createElement('span');
+          p.className = 'petal';
+          var size = 7 + Math.random() * 9;
+          p.style.width = size + 'px';
+          p.style.height = size * 0.82 + 'px';
+          p.style.left = (Math.random() * 100) + '%';
+          p.style.animationDuration = (11 + Math.random() * 12) + 's';
+          p.style.animationDelay = (-Math.random() * 22) + 's';
+          box.appendChild(p);
+        }
+        setTimeout(function () { box.style.transition = 'opacity 2.5s ease'; box.style.opacity = '0'; }, 25000);
+      })();
+    </script>
+    <script src="../assets/webmcp.js" defer></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07643602c3bc4c02b3679883c97c8b92"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>

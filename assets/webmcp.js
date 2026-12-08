@@ -80,6 +80,20 @@
         summary: '展示・空間体験向けアプリの企画・開発。XR・空間ディスプレイ・3D 表示など。',
         price: '¥300,000〜（規模・内容によりお見積もり）',
         how_to_order: 'hello@yozakuralab.com まで用途・対象端末・希望時期を連絡'
+      },
+      japan_scenery_filming: {
+        name: '日本の景色撮影',
+        summary: '日本の景色・風景の撮影。主に東京で対応。',
+        price: '¥100,000〜（主に東京）／関西など遠方への出張は ¥300,000〜（飛行機代など移動費の目安込み）',
+        delivery: 'ご依頼から約3週間',
+        how_to_order: 'hello@yozakuralab.com まで場所と希望時期を連絡'
+      },
+      message_video_production: {
+        name: 'メッセージ付き動画制作',
+        summary: '大切な人へのメッセージを込めた動画の制作。主に東京で対応。',
+        price: '¥100,000〜（主に東京）／関西など遠方への出張は ¥300,000〜（飛行機代など移動費の目安込み）',
+        delivery: 'ご依頼から約3週間',
+        how_to_order: 'hello@yozakuralab.com まで内容と希望時期を連絡'
       }
     },
     contact: {
@@ -129,7 +143,7 @@
       },
       {
         name: 'yozakura_service',
-        description: 'Yozakura Lab の提供サービスの料金と申し込み方法を返す。空間動画の出張撮影（基本 ¥39,800／モニター ¥19,800）と、展示アプリ制作（¥300,000〜）を含む。',
+        description: 'Yozakura Lab の提供サービスの料金と申し込み方法を返す。空間動画の出張撮影（基本 ¥39,800／モニター ¥19,800）、展示アプリ制作（¥300,000〜）、日本の景色撮影（¥100,000〜、遠方は ¥300,000〜）、メッセージ付き動画制作（¥100,000〜、遠方は ¥300,000〜）を含む。',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async function () { return text(YO_API.service()); }
       },
