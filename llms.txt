@@ -1,0 +1,36 @@
+# Yozakura Lab
+
+> 個人ラボ「Yozakura Lab」の公式サイト。理念は「3Dでものを見る」。XR・空間体験の開発、iOS アプリ開発、AI コンテンツ制作、ロボティクス研究開発を行う。拠点は東京。ご相談・お問い合わせはメール（hello@yozakuralab.com）で受け付けている。
+
+## サービス
+
+- 空間動画の出張撮影: 基本 ¥39,800（税込）。撮影60〜90分、簡易編集、データ納品、XREAL グラス持参の上映会、Spatial Player 込み、都内出張込み。稼働は土日が基本。モニター価格 ¥19,800（先着3組、SNS掲載可＋感想提供が条件）
+- 展示アプリ制作: ¥300,000〜（内容により見積もり）
+- 日本の景色撮影: 東京 ¥150,000〜。関西など遠方は飛行機代等込みで ¥300,000〜。納期は依頼から約3週間
+- メッセージ付き動画制作: 東京 ¥150,000〜。遠方は ¥300,000〜。納期は依頼から約3週間
+
+## 制作実績
+
+- Spatial Player for XREAL: iPhone の空間動画（MV-HEVC）を USB-C 接続の XREAL グラスで立体再生する iOS アプリ。App Store で販売中（¥500）
+- ローカル翻訳ちゃん: 端末内で処理する翻訳アプリ（iOS）
+- ぽてっと小箱: LINE スタンプのクリエイターブランド
+- MD-01: オリジナルの二足歩行ロボット（設計・開発中）
+
+## 活動領域
+
+- XR・空間体験: 空間動画、3D Gaussian Splatting、XREAL 向け開発
+- アプリ開発: iOS アプリ（Swift / Metal / AVFoundation）
+- AI コンテンツ制作: AI エージェント運用、コンテンツ制作
+- ロボティクス: 小型二足歩行ロボット、プロシージャルモーション
+
+## リンク
+
+- [トップページ](https://yozakuralab.com/): サービスと実績の詳細
+- [English page](https://yozakuralab.com/en/): 英語版トップページ
+- [WebMCP マニフェスト](https://yozakuralab.com/webmcp.json): AI エージェント向けツール定義（読み取り専用）
+- [X (@yozakura_lab)](https://x.com/yozakura_lab)
+
+## 連絡先
+
+- メール: hello@yozakuralab.com
+- X: https://x.com/yozakura_lab
